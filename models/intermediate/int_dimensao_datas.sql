@@ -1,10 +1,16 @@
-with datas as (
-    select col as dt_data
-    from explode(sequence(
-        date '2000-01-01',
-        date '2035-12-31',
-        interval 1 day
-    ))
+with date_spine as (
+    {{
+        dbt_utils.date_spine(
+            datepart = "day",
+            start_date = "cast('2000-01-01' as date)",
+            end_date = "cast('2036-01-01' as date)"
+        )
+    }}
+)
+
+, datas as (
+    select cast(date_day as date) as dt_data
+    from date_spine
 )
 
 , calendario as (
