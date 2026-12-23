@@ -8,16 +8,21 @@ with transacoes as (
     from {{ ref('int_fato_contas') }}
 )
 
-, transacoes_enriquecidas as (
+, datas as (
+    select
+        pk_data
+        , dt_data
+    from {{ ref('int_dimensao_datas') }}
+)
+
+, joined as (
     select
         transacoes.pk_transacao
         , transacoes.fk_conta
         , contas.fk_cliente
         , contas.fk_agencia
         , contas.fk_colaborador
-        , cast(date_format(
-            transacoes.dt_transacao, 'yyyyMMdd'
-          ) as int) as fk_data
+        , datas.pk_data as fk_data
         , transacoes.dt_transacao
         , transacoes.ts_transacao
         , transacoes.nome_transacao
@@ -28,6 +33,9 @@ with transacoes as (
 
     left join contas
         on transacoes.fk_conta = contas.pk_conta
+
+    left join datas
+        on transacoes.dt_transacao = datas.dt_data
 )
 
-select * from transacoes_enriquecidas
+select * from joined
