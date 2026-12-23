@@ -1,13 +1,72 @@
 sources:
   - name: erp
+    description: Sistema ERP da Banvic com dados bancários.
     database: dev
     schema: erp_banvic
+
     tables:
-      - name: agencias
-      - name: clientes
-      - name: colaborador_agencia
-      - name: colaboradores
-      - name: contas
       - name: localidades
+        description: Informações de cidades e estados.
+        columns:
+          - name: cod_localidade
+            data_tests:
+              - unique
+              - not_null
+
+      - name: clientes
+        description: Informações cadastrais dos clientes.
+        columns:
+          - name: cod_cliente
+            data_tests:
+              - unique
+              - not_null
+
+      - name: agencias
+        description: Informações das agências bancárias.
+        columns:
+          - name: cod_agencia
+            data_tests:
+              - unique
+              - not_null
+
+      - name: colaboradores
+        description: Informações cadastrais dos colaboradores.
+        columns:
+          - name: cod_colaborador
+            data_tests:
+              - unique
+              - not_null
+
+      - name: contas
+        description: Informações das contas bancárias.
+        columns:
+          - name: num_conta
+            data_tests:
+              - unique
+              - not_null
+
+      - name: colaborador_agencia
+        description: Relacionamento entre colaboradores e agências.
+        columns:
+          - name: cod_colaborador
+            data_tests:
+              - not_null
+          - name: cod_agencia
+            data_tests:
+              - not_null
+
       - name: propostas_credito
+        description: Informações das propostas de crédito.
+        columns:
+          - name: cod_proposta
+            data_tests:
+              - unique
+              - not_null
+
       - name: transacoes
+        description: Registro das transações bancárias.
+        columns:
+          - name: cod_transacao
+            data_tests:
+              - unique
+              - not_null

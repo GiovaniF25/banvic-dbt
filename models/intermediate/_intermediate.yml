@@ -1,0 +1,14 @@
+models:
+  - name: int_dimensao_clientes
+    columns:
+      - name: pk_cliente
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_dimensao_agencias
+    columns:
+      - name: pk_agencia
+        data_tests:
+          - unique
+          - not_null

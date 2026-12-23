@@ -1,0 +1,14 @@
+models:
+  - name: stg_erp_clientes
+    columns:
+      - name: pk_cliente
+        data_tests:
+          - unique
+          - not_null
+
+      - name: fk_localidade
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_erp_localidades')
+                field: pk_localidade
